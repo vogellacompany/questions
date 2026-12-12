@@ -64,3 +64,48 @@ questions:
     hint: Running code is not the same as checking it.
     explanation: Coverage shows which code the tests ran. It is good for finding untested code, but it does not prove that the result was checked.
     correctChoice: 1
+  - description: 'Why do you pass a message to an assertion, as in assertEquals(42, damage, "A fireball should do 42 damage")?'
+    choices:
+      - It is shown when the assertion fails and tells what went wrong
+      - It is the name of the test in the JUnit view
+      - It is compared with the actual value
+      - It is printed for every successful test, so that you can follow the run
+    hint: When would you like to read it?
+    explanation: The message appears only on a failure. Write it for the developer who has to find the cause later.
+    correctChoice: 0
+  - description: Where do the tests belong in a Maven or Gradle project?
+    choices:
+      - In the same file as the class under test
+      - In the source folder src/main/java
+      - In the source folder src/test/java
+      - In the folder with the compiled classes
+    hint: Tests are not part of the product.
+    explanation: The separate folder keeps test code out of the delivered application, and the build tools find the tests there.
+    correctChoice: 2
+  - description: What is the purpose of @DisplayName?
+    choices:
+      - It defines the order of the tests
+      - It gives the test a readable name in the report
+      - It shows the test only to the developers with this name
+      - It sets the name of the class under test
+    hint: It can contain spaces.
+    explanation: The display name describes the expected behavior in words. The method name stays a normal Java name.
+    correctChoice: 1
+  - description: What does a failing test tell you?
+    choices:
+      - The code and the expectation of the test do not match
+      - The code under test definitely has a bug that you must fix
+      - The test class could not be compiled
+      - The test framework is not installed correctly
+    hint: One of two sides can be wrong.
+    explanation: Either the code or the expectation in the test is wrong. Look at both before you change one of them.
+    correctChoice: 0
+  - description: You fixed a bug and want to be sure that it does not come back. What do you do?
+    choices:
+      - Add a comment above the fixed line
+      - Run the program once and look at the output
+      - Write a test that fails without the fix and passes with it
+      - Delete the commit that caused the bug from the history of the project
+    hint: The check should run again and again.
+    explanation: Such a test proves the fix now and fails as soon as somebody brings the bug back.
+    correctChoice: 2

@@ -64,3 +64,48 @@ questions:
     hint: Eclipse keeps older versions of saved files.
     explanation: Eclipse stores earlier versions of your files when you save. You can compare with them, go back to one, or restore a deleted file from its folder or project. It does not replace version control.
     correctChoice: 1
+  - description: What does Organize Imports do?
+    choices:
+      - It adds missing imports and asks you if several types match
+      - It sorts the classes of a package by name
+      - It downloads the libraries that the project needs
+      - It moves the source code of the imported classes into your own project
+    hint: It looks at the type names in your code.
+    explanation: Organize Imports adds the missing imports and cleans up the import list. If a name exists in several packages, you choose the right one.
+    correctChoice: 0
+  - description: What does a custom template in the Java editor save you from?
+    choices:
+      - Compiling the project
+      - Writing unit tests
+      - Typing the same code pattern again and again
+      - Saving the file and formatting it each time
+    hint: You insert it with content assist.
+    explanation: A template is a named code snippet. You type its name, open content assist and fill in the variable parts.
+    correctChoice: 2
+  - description: What happens if you configure the compiler to report an assignment without effect, such as x = x, as an error?
+    choices:
+      - Eclipse removes the assignment from the source code the next time you save the file
+      - Eclipse marks such code as an error, although it is valid Java
+      - The program throws an exception at this line
+      - Eclipse ignores the line when it compiles
+    hint: You decide how strict the IDE is.
+    explanation: The compiler checks in the preferences can be set to ignore, warn or report an error. This way you find typical mistakes early.
+    correctChoice: 1
+  - description: What do the annotations @NonNull and @Nullable give you when the null analysis is enabled?
+    choices:
+      - Eclipse initializes the fields with default values
+      - The program catches every NullPointerException at runtime and continues
+      - Eclipse reports code that may violate the null rules you declared
+      - The compiler removes all null checks
+    hint: The check happens while you write the code.
+    explanation: The annotations state if a value may be null. Eclipse compares the code with them and reports possible problems before you run it.
+    correctChoice: 2
+  - description: You work with a new workspace and your settings are gone. Why?
+    choices:
+      - Most preferences are stored in the workspace
+      - The preferences are part of the Java installation
+      - The old workspace was deleted automatically
+      - Preferences are kept only until the IDE is closed
+    hint: Where are the settings stored?
+    explanation: A new workspace starts with the default values. You can export the preferences of the old workspace and import them.
+    correctChoice: 0

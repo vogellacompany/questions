@@ -56,3 +56,57 @@ questions:
     hint: The agent will trust this file in every session.
     explanation: A wrong command or an invented feature in this file misleads the agent again and again. Short and correct is better than complete.
     correctChoice: 1
+  - description: What is an advantage of the Terminal view in Eclipse over a separate terminal window?
+    choices:
+      - The agent runs next to your editor in the same window
+      - The agent gets a better language model
+      - The agent needs no permissions there
+      - The agent can see your breakpoints and the Problems view there
+    hint: Think of your screen.
+    explanation: You see the code and the agent side by side. What the agent knows about your project does not change.
+    correctChoice: 0
+  - description: Why do you open a second terminal next to the one with the agent?
+    choices:
+      - The agent needs two terminals to work
+      - To run your own commands, such as git, without leaving the agent
+      - To make the agent twice as fast, because it can use both of them
+      - To store the log files of the agent
+    hint: You do not want to quit the agent.
+    explanation: One terminal runs the agent, the other one is free for your own Git and build commands.
+    correctChoice: 1
+  - description: A test fails in the JUnit view and the agent should fix the problem. The agent has no connection to the IDE. What do you do?
+    choices:
+      - Restart the agent, so that it finds the failure
+      - Describe the failure in your own words and as short as possible
+      - Paste the complete failure trace into the prompt
+      - Take a photo of the screen
+    hint: Give the agent what you would give a colleague.
+    explanation: The exact message and the stack trace help more than a summary. The agent can also run the tests itself in the terminal.
+    correctChoice: 2
+  - description: Why do you check a long text before you send it after pasting it into the agent?
+    choices:
+      - The agent treats it like text that you typed
+      - The terminal deletes long texts
+      - Pasted text is always sent twice
+      - The agent cannot read more than one line
+    hint: The agent does not know where the text comes from.
+    explanation: The agent may follow everything in the text, including instructions from somebody else, for example in a copied log or web page.
+    correctChoice: 0
+  - description: How do you see which lines of an open file the agent changed?
+    choices:
+      - In the list of installed plug-ins
+      - By comparing the file with the local history or the last commit
+      - By counting the lines of the file
+      - In the preferences of the editor
+    hint: Compare it with an older version.
+    explanation: The compare editor shows the differences line by line. This way you also notice changes that you did not ask for.
+    correctChoice: 1
+  - description: What do you give an agent as first prompt to find out if it understands your project?
+    choices:
+      - Ask it to rewrite the whole project in a better style and check if it still works
+      - Ask it to delete unused files
+      - Ask it to explain the structure, and compare the answer with the code
+      - Ask it which model it uses
+    hint: Start with a task that changes nothing.
+    explanation: Reading is harmless and you can judge the answer. If it names classes that do not exist, you know that it guesses.
+    correctChoice: 2

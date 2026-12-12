@@ -56,3 +56,58 @@ questions:
     hint: An MCP server is a program.
     explanation: A server is code that acts for you. Add only servers from sources you trust, and switch off those you do not use, because their descriptions also fill the context.
     correctChoice: 1
+  - description: Who are the two sides of an MCP connection?
+    choices:
+      - A client, such as an agent, and a server that offers tools
+      - Two language models that talk to each other and agree on an answer
+      - An editor and a compiler
+      - A Git repository and its clone
+    hint: One side asks, the other side offers.
+    explanation: The agent is the client and calls the tools of the server. Here the running Eclipse IDE is behind the server.
+    correctChoice: 0
+  - description: You enabled the Eclipse MCP server and the agent should use it. What does the agent need?
+    type: MULTIPLE_CHOICE
+    choices:
+      - The source code of the server
+      - The address of the server
+      - The token
+      - A copy of your workspace
+    hint: Where is it, and is the agent allowed to use it?
+    explanation: The client needs the URL and sends the token with every request. The IDE keeps working in your workspace.
+    correctChoices: [1, 2]
+  - description: The agent changed code and should make sure that it compiles. What can it do with the Eclipse MCP server?
+    choices:
+      - Ask the IDE for the current problems of the project
+      - Ask the model to read the code again and to say if it looks correct
+      - Count the open editors
+      - Compare the file size with the old version
+    hint: The IDE compiles in the background.
+    explanation: Eclipse builds the project and knows its errors and warnings. This is a real check and not the opinion of a model.
+    correctChoice: 0
+  - description: How can an agent find out why a test fails with the help of the IDE?
+    choices:
+      - It can increase the font size of the JUnit view
+      - It can set a breakpoint, run the test in the debugger and read the variables
+      - It can only guess from the name of the test
+      - It can ask the author of the test by mail
+    hint: It can do what you would do.
+    explanation: The server makes the debugger available to the agent. It can stop the program and look at the real values.
+    correctChoice: 1
+  - description: What do you do if the token of the server was published by mistake?
+    choices:
+      - Nothing, the token is not secret
+      - Rename the workspace
+      - Create a new token and update your clients
+      - Install the server again on another computer
+    hint: Treat it like a password.
+    explanation: With the token, a client can act as you inside the IDE. A new token makes the old one useless.
+    correctChoice: 2
+  - description: An agent wants to rename a class. Why is the refactoring of the IDE better than editing the text of the files?
+    choices:
+      - The IDE updates all references based on the Java model
+      - The IDE needs no permission to change files
+      - The class gets a better name
+      - The change is not visible in Git, so the history stays short
+    hint: A class is used in many places.
+    explanation: The refactoring finds the real references and updates them together. Editing text can miss places or change the wrong ones.
+    correctChoice: 0

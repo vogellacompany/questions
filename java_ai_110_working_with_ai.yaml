@@ -75,3 +75,40 @@ questions:
     hint: Everything the tool reads can leave your machine.
     explanation: Use environment variables or a secret store and block files such as .env. A key that was sent to a provider should be treated as leaked and replaced.
     correctChoices: [1, 2]
+  - description: Which task is better done without AI?
+    choices:
+      - Renaming a method that the IDE can rename in one step
+      - Explaining an unknown piece of code
+      - Writing a first draft of unit tests
+      - Finding the cause of an error from a long and confusing stack trace
+    hint: Compare the size of the prompt with the size of the change.
+    explanation: If the change is smaller than the prompt, do it yourself. The refactoring of the IDE is also exact.
+    correctChoice: 0
+  - description: What do you do before you let an agent try a bold change?
+    choices:
+      - Switch off all tests
+      - Commit your work, so that you can go back
+      - Give the agent administrator permissions, so that nothing stops it
+      - Delete the old branches
+    hint: You want a safety net.
+    explanation: From a clean state you see exactly what the agent changed, and you can discard it without losing your own work.
+    correctChoice: 1
+  - description: Which of these make a task description good for an agent?
+    type: MULTIPLE_CHOICE
+    choices:
+      - It names the goal and the reason
+      - It says which tests must pass
+      - It combines several unrelated changes
+      - It says what must not be changed
+    hint: One goal, one check, one boundary.
+    explanation: A clear goal, acceptance criteria and limits make the result easy to check. Unrelated changes belong in separate tasks.
+    correctChoices: [0, 1, 3]
+  - description: An AI reviewer reports a bug in your pull request. What do you do?
+    choices:
+      - Apply the proposed change immediately, because the reviewer has seen the whole code
+      - Ignore it, because AI reviews are always wrong
+      - Check the claim against the code before you change anything
+      - Let the reviewer merge the pull request
+    hint: Treat it like the comment of a colleague.
+    explanation: A review can sound certain and still be wrong in the details. The decision and the merge stay with the team.
+    correctChoice: 2

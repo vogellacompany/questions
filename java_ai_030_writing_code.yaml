@@ -65,3 +65,49 @@ questions:
     hint: Think of a HashMap or a HashSet.
     explanation: Objects that are equal must return the same hash code, otherwise collections such as HashSet do not work correctly. Generating both from the same fields ensures this.
     correctChoice: 1
+  - description: You want to see the methods of the object person. What do you do?
+    choices:
+      - Type person. and open content assist
+      - Open the Problems view and search for person
+      - Run the program and read the console output
+      - Select person and run the Inline refactoring
+    hint: The dot matters.
+    explanation: After the dot, content assist lists the methods and fields that are available for the type of the object.
+    correctChoice: 0
+  - description: Where does Eclipse show you that a line of code has a problem?
+    type: MULTIPLE_CHOICE
+    choices:
+      - As an underline in the editor
+      - As a marker in the left ruler of the editor
+      - In the Problems view
+      - In the title of the project folder on disk
+    hint: There are three places in the IDE.
+    explanation: The editor underlines the code and shows a marker next to it. The Problems view lists the problems of your projects.
+    correctChoices: [0, 1, 2]
+  - description: What does the Inline refactoring do with a local variable?
+    choices:
+      - It moves the variable to the top of the method
+      - It replaces the variable with its content
+      - It turns the variable into a field of the class
+      - It renames the variable in all methods
+    hint: It is the opposite of Extract Local Variable.
+    explanation: Inline puts the value directly where the variable was used and removes the variable. It is useful if the name adds no information.
+    correctChoice: 1
+  - description: The number 0.19 appears in several places of a class. Which refactoring gives it a name?
+    choices:
+      - Inline
+      - Extract Local Variable
+      - Extract Constant
+      - Move
+    hint: The value never changes.
+    explanation: Extract Constant replaces the literal with a named constant. The name explains the number, and you change it in one place.
+    correctChoice: 2
+  - description: How do you make sure that a refactoring by hand did not change the behavior?
+    choices:
+      - Check that the file has fewer lines than before
+      - Run the tests or the program before and after it and compare the results
+      - Read the name of the refactoring in the undo history
+      - Format the code and check that no line is underlined anymore
+    hint: Compare something that should be equal.
+    explanation: The result must be the same before and after. Automated tests make this comparison quick and repeatable.
+    correctChoice: 1

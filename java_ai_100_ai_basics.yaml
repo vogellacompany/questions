@@ -66,3 +66,49 @@ questions:
     hint: Think of damage and of finding out what happened.
     explanation: Few tools and narrow permissions limit the damage, a confirmation stops the worst steps, and the log shows what the agent did.
     correctChoices: [0, 2, 3]
+  - description: What is a token?
+    choices:
+      - A password for the model
+      - A frequent sequence of characters that the model processes as one unit
+      - Always exactly one word, whatever its length or language may be
+      - A single request to the model
+    hint: Models do not work on characters or words.
+    explanation: Common words are one token, rare words and identifiers are split into several. Costs and limits are counted in tokens.
+    correctChoice: 1
+  - description: A model does not know a library that was released last week. What is the reason?
+    choices:
+      - Its training data ends at a fixed date
+      - The library is not open source, so nobody can read it
+      - The temperature is too low
+      - The context window is full
+    hint: When did the training stop?
+    explanation: The model knows nothing after the cutoff date, unless the information is part of the request or comes from a tool.
+    correctChoice: 0
+  - description: When do you add a few examples to your prompt (few-shot)?
+    choices:
+      - When the model should answer faster and use fewer tokens than before
+      - When the prompt should stay short
+      - When the output needs a format or style that is hard to describe
+      - When the model has no internet access
+    hint: Showing is sometimes easier than explaining.
+    explanation: A handful of input and output examples fixes the format reliably. For common tasks a description without examples is enough.
+    correctChoice: 2
+  - description: You send source code to a hosted model. What do you clarify first?
+    type: MULTIPLE_CHOICE
+    choices:
+      - If the provider uses the data for training
+      - How long the requests are stored
+      - If your company allows it
+      - If the code is formatted correctly
+    hint: The code leaves your machine.
+    explanation: A hosted model is an external service. Check its terms and the rules of your company before you send confidential code.
+    correctChoices: [0, 1, 2]
+  - description: Why do long conversations with a model become slower and more expensive?
+    choices:
+      - The model learns from each message, so it grows and needs more memory
+      - The previous messages are sent again with every request
+      - The provider slows down long conversations
+      - The answers must be translated into tokens first
+    hint: The model itself remembers nothing.
+    explanation: The application sends the history with each request, so the number of tokens grows. Start a new conversation for a new topic.
+    correctChoice: 1
