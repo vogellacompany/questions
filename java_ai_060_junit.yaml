@@ -1,0 +1,66 @@
+categoryId: 243660
+name: Testing with JUnit
+questions:
+  - description: What makes a method a JUnit test?
+    choices:
+      - Its name starts with test
+      - It is static
+      - It has the @Test annotation
+      - It returns a boolean
+    hint: JUnit looks for a marker at the method.
+    explanation: JUnit runs the methods annotated with @Test. The method name is free, so use it to describe the expected behavior.
+    correctChoice: 2
+  - description: What does assertEquals(42, wizard.castFireball()) check?
+    choices:
+      - That castFireball() returns 42
+      - That castFireball() is called 42 times
+      - That castFireball() finishes within 42 milliseconds
+      - That the wizard has 42 mana
+    hint: The expected value comes first.
+    explanation: assertEquals compares the expected value with the actual value. With the order swapped, the failure message would be misleading.
+    correctChoice: 0
+  - description: Why is the object under test often created in a method annotated with @BeforeEach?
+    choices:
+      - Objects cannot be created in test methods
+      - The tests can then run in parallel, which makes the whole test class finish faster
+      - It is created only once for all tests
+      - Every test starts with a fresh object and does not depend on the others
+    hint: Look at the word Each.
+    explanation: The method runs before every single test. No test sees changes that another test made to the object, so the order of the tests does not matter.
+    correctChoice: 3
+  - description: How do you test that a method throws an exception for invalid input?
+    choices:
+      - With an empty catch block
+      - With assertThrows
+      - With assertEquals and null
+      - This cannot be tested
+    hint: There is an assertion for it.
+    explanation: assertThrows runs the code and fails if the expected exception is not thrown.
+    correctChoice: 1
+  - description: You want to check the same rule with six combinations of input and expected result. What fits best?
+    choices:
+      - Six copies of the test class
+      - A main method that prints the results
+      - A parameterized test
+      - A test suite
+    hint: One test method, many rows of data.
+    explanation: A parameterized test runs once per data row and reports each case on its own, so you see which one failed. A suite only groups test classes.
+    correctChoice: 2
+  - description: A test fails after your change. What do you look at first?
+    choices:
+      - The expected and the actual value and the line in the failure trace
+      - The formatter settings
+      - The number of tests in the project
+      - The date of the last commit
+    hint: The JUnit view shows it.
+    explanation: The failure trace shows which assertion failed and what the values were. From there you decide if the code or the test is wrong.
+    correctChoice: 0
+  - description: The coverage report marks a line as executed by the tests. What do you know about this line?
+    choices:
+      - It is free of bugs
+      - It ran during the tests, but its result may not have been checked
+      - It is checked by an assertion, so a wrong result would make a test fail
+      - It is called by every test
+    hint: Running code is not the same as checking it.
+    explanation: Coverage shows which code the tests ran. It is good for finding untested code, but it does not prove that the result was checked.
+    correctChoice: 1

@@ -1,0 +1,77 @@
+categoryId: 243705
+name: Working effectively with AI
+questions:
+  - description: What belongs in a project rules file such as AGENTS.md?
+    type: MULTIPLE_CHOICE
+    choices:
+      - The exact commands to build and test the project
+      - A description of every class
+      - Rules that the code does not show, for example forbidden dependencies
+      - The history of all earlier bugs
+    hint: Write down what the tool cannot find out itself.
+    explanation: The file is part of every request, so each line costs tokens. The agent can read the code structure itself, and history belongs in the commit messages.
+    correctChoices: [0, 2]
+  - description: Why does an agent work better with an automatic test harness?
+    choices:
+      - The model is trained with your tests
+      - It needs fewer permissions
+      - It can check its own change and correct mistakes before you look at it
+      - You no longer have to read the code, because green tests prove that the change is correct
+    hint: The agent works in a loop.
+    explanation: Tests, build and linter give the agent feedback after every change. You still read the result, because tests only find what they check.
+    correctChoice: 2
+  - description: An agent reports that the failing test is green now. What do you check with extra care?
+    choices:
+      - If the test was deleted or its assertion was loosened
+      - If the agent used more tokens than for the tasks before
+      - If the commit message is long enough
+      - If the test class was formatted
+    hint: There are two ways to make a test green.
+    explanation: Agents sometimes weaken a test and leave the bug in the code. Always read the changes in the test folder.
+    correctChoice: 0
+  - description: Two agents should work on the same repository at the same time. How do you keep them apart?
+    choices:
+      - Both work in the same folder at the same time and sort out the differences after they have finished
+      - Each one gets its own Git worktree and a task in a different part of the code
+      - One of them works without Git
+      - Both use the same branch
+    hint: Each needs its own folder and branch.
+    explanation: A worktree gives each agent its own files and branch with a shared repository. Separate tasks avoid merge conflicts.
+    correctChoice: 1
+  - description: Why should a change be reviewed by a session that did not write it?
+    choices:
+      - The writing session has no access to the code anymore
+      - It is always cheaper
+      - A review is only possible in a new branch
+      - It has a fresh context and does not share the assumptions of the author
+    hint: Nobody likes to find fault with their own idea.
+    explanation: A reviewer that knows the reasoning of the author tends to agree with it. A fresh context, or a different model, looks at the code itself.
+    correctChoice: 3
+  - description: When does it pay off to ask for a plan first?
+    choices:
+      - When the change touches several files or you are unsure about the approach
+      - For every typo
+      - Only if no tests exist
+      - Only after the code is written, so that the plan describes what was really implemented
+    hint: Compare the cost of correcting a plan and correcting code.
+    explanation: A wrong assumption is corrected quickly in a plan, but not after many files have changed. For a tiny change the plan is more work than the change.
+    correctChoice: 0
+  - description: The second correction of a wrong result did not help either. What is the best next step?
+    choices:
+      - Repeat the same prompt
+      - Accept the result and fix it later
+      - Revert, start a new session and write a better prompt
+      - Add more unrelated tasks to the session
+    hint: The failed attempts are still in the context.
+    explanation: The conversation now pulls the model in the wrong direction. A fresh session with what you have learned usually works better.
+    correctChoice: 2
+  - description: How do you handle secrets such as API keys when you work with an agent?
+    type: MULTIPLE_CHOICE
+    choices:
+      - Paste them into the prompt, so the agent can use them
+      - Keep them out of the project folder and the prompts
+      - Replace a key that was sent to the tool
+      - Commit them, so they are not lost
+    hint: Everything the tool reads can leave your machine.
+    explanation: Use environment variables or a secret store and block files such as .env. A key that was sent to a provider should be treated as leaked and replaced.
+    correctChoices: [1, 2]

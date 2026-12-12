@@ -1,0 +1,68 @@
+categoryId: 243694
+name: AI basics for developers
+questions:
+  - description: What is the basic operation of a plain large language model without any tools?
+    choices:
+      - It searches a database of answers
+      - It predicts the next token for a given text
+      - It compiles and runs code
+      - It looks up facts on the internet and summarizes the pages
+    hint: It does this again and again.
+    explanation: The model predicts one token, appends it to the text and repeats. Answers, code and summaries all come from this, which is also why a wrong answer can sound right.
+    correctChoice: 1
+  - description: What is true about the context window?
+    type: MULTIPLE_CHOICE
+    choices:
+      - It limits how many tokens the model can consider in one request
+      - It contains the conversation so far and the attached files
+      - It is a permanent memory across all conversations
+      - The answer being generated also counts towards it
+    hint: The model itself is stateless.
+    explanation: Instructions, history, attached material and the answer share the window. The model does not remember earlier requests, the application sends the history again each time.
+    correctChoices: [0, 1, 3]
+  - description: A model suggests a library method with great confidence. What does the confidence tell you?
+    choices:
+      - The method exists in the version of the library that you use
+      - The method was found in your project
+      - Nothing, you have to check that the method exists
+      - The model has tested the method
+    hint: Fluent is not the same as correct.
+    explanation: A hallucination is worded as confidently as a correct answer. Compile the code or look into the documentation.
+    correctChoice: 2
+  - description: Which prompt is likely to give the most useful result?
+    choices:
+      - Write three JUnit tests for the class below, covering the empty list, one element and null. Return only the code.
+      - Write some good tests.
+      - Please test my application as well as you can, think of everything important and make sure that the tests are really good.
+      - Do not write bad tests.
+    hint: Task, context and output format.
+    explanation: A useful prompt states the task, gives the material and describes the expected output. It says what to do, not only what to avoid.
+    correctChoice: 0
+  - description: What turns a language model into an agent?
+    choices:
+      - A larger context window
+      - A graphical user interface
+      - A longer system prompt that describes in detail which role the model has to play for the user
+      - A loop in which the model calls tools, sees the results and decides on the next step
+    hint: A model alone can only produce text.
+    explanation: The application runs the tools that the model requests and returns the results, until the goal is reached.
+    correctChoice: 3
+  - description: What is prompt injection?
+    choices:
+      - A prompt that is too long for the context window
+      - Text in the processed content that the model follows as an instruction
+      - An error in the syntax of a prompt
+      - A way to speed up a model
+    hint: The text can come from a web page or an issue.
+    explanation: A model cannot reliably tell instructions from data. Treat its output as untrusted and confirm actions that delete or send something.
+    correctChoice: 1
+  - description: Which rules keep an agent manageable?
+    type: MULTIPLE_CHOICE
+    choices:
+      - Give it only the tools that the task needs
+      - Run it with administrator permissions, so that it never stops
+      - Ask for confirmation before destructive operations
+      - Log its tool calls
+    hint: Think of damage and of finding out what happened.
+    explanation: Few tools and narrow permissions limit the damage, a confirmation stops the worst steps, and the log shows what the agent did.
+    correctChoices: [0, 2, 3]

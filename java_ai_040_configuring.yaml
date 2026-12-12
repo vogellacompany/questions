@@ -1,0 +1,66 @@
+categoryId: 243636
+name: Configuring the Eclipse IDE
+questions:
+  - description: What are preferences in the Eclipse IDE?
+    choices:
+      - Settings of the operating system that Eclipse reads when it is started
+      - Settings of the IDE and its components, stored as key-value pairs
+      - A list of the most used files
+      - The dependencies of a project
+    hint: Each component defines its own.
+    explanation: Preferences control how the IDE and its components behave. Most are stored per workspace, so a new workspace starts with the defaults.
+    correctChoice: 1
+  - description: You want every Java file to be formatted whenever you save it. What do you configure?
+    choices:
+      - A breakpoint
+      - A type filter
+      - A save action
+      - A code template
+    hint: It runs at a certain moment.
+    explanation: Save actions run when you save a file. They can format the code, organize the imports and apply further clean ups.
+    correctChoice: 2
+  - description: Organize Imports keeps asking you to choose between java.util.List and java.awt.List. You never use the AWT one. What helps?
+    choices:
+      - Add java.awt.List to the type filters
+      - Delete the wrong import by hand each time it is added
+      - Switch off content assist
+      - Rename your variables
+    hint: You can hide types from the proposals.
+    explanation: Filtered types are no longer proposed, so only java.util.List remains and is imported without a question. Filter whole packages only if the project does not use them.
+    correctChoice: 0
+  - description: 'What does the variable ${cursor} do in an editor template?'
+    choices:
+      - It inserts the name of the current class
+      - It selects the whole template so that you can move or delete it afterwards
+      - It asks you for a value
+      - It marks where the cursor is placed after the template is inserted
+    hint: The name says it.
+    explanation: 'After inserting a template you can continue typing at the ${cursor} position. Other variables, such as ${name}, are filled in by you with the Tab key.'
+    correctChoice: 3
+  - description: Why does a team set the formatter for the project and not only in the preferences of each developer?
+    choices:
+      - Everyone formats the code the same way, so diffs show only real changes
+      - The code compiles faster because the compiler can skip the formatting step
+      - The formatter works only for projects
+      - Preferences cannot contain a formatter
+    hint: Think of a code review.
+    explanation: Project settings can be shared with the project. With the same formatter for everyone, changes are not hidden between formatting differences.
+    correctChoice: 0
+  - description: What should you do before you run Clean Up on a whole project?
+    choices:
+      - Delete the local history so that it does not fill up with old versions
+      - Close all projects
+      - Commit your code and select only the clean ups you want
+      - Switch off the compiler checks
+    hint: You may not like every change.
+    explanation: Clean Up can change many files at once. With a commit you can revert, and the preview shows the changes before they are applied.
+    correctChoice: 2
+  - description: You deleted a Java file by mistake and it was never committed to Git. What can you use?
+    choices:
+      - The Problems view
+      - The local history of the folder or project
+      - A type filter
+      - The Organize Imports command
+    hint: Eclipse keeps older versions of saved files.
+    explanation: Eclipse stores earlier versions of your files when you save. You can compare with them, go back to one, or restore a deleted file from its folder or project. It does not replace version control.
+    correctChoice: 1

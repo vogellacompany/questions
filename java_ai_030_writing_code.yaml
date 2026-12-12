@@ -1,0 +1,67 @@
+categoryId: 243625
+name: Writing code efficiently
+questions:
+  - description: What does content assist do in the Java editor?
+    choices:
+      - It formats the file according to the formatter settings of the project
+      - It proposes completions that fit the code at the cursor
+      - It checks the code for bugs at runtime
+      - It downloads missing libraries
+    hint: You open it with Ctrl+Space.
+    explanation: Content assist is context-sensitive code completion. It proposes types, methods, variables and templates, and adds a missing import when you select a type.
+    correctChoice: 1
+  - description: The editor marks List as an error because the import is missing. What is the quickest way to solve this?
+    choices:
+      - Close and reopen the file
+      - Write your own List class in the same package as the file
+      - Place the cursor on List and open Quick Fix
+      - Restart the IDE
+    hint: The shortcut is Ctrl+1.
+    explanation: Quick Fix lists solutions for the problem at the cursor, here importing java.util.List. Check the package, because other packages also have a type named List.
+    correctChoice: 2
+  - description: For which of these situations does Quick Fix offer help?
+    type: MULTIPLE_CHOICE
+    choices:
+      - A variable is used but not declared
+      - A local variable should become a field
+      - The algorithm returns a wrong result
+      - Code that throws a checked exception needs a try-catch block
+    hint: It knows the structure of the code, not your intention.
+    explanation: Quick Fix repairs compile errors and also offers changes for code without errors, such as converting a local variable to a field. It cannot know that a result is logically wrong.
+    correctChoices: [0, 1, 3]
+  - description: What is a refactoring?
+    choices:
+      - A change to the structure of code that keeps its behavior
+      - A rewrite of existing code that adds new features on the way
+      - A correction of a bug
+      - A change to the formatting only
+    hint: Think about what must stay the same.
+    explanation: Refactoring improves the structure without changing what the code does. This is why the program output should be the same before and after it.
+    correctChoice: 0
+  - description: Why do you rename a method with the Rename refactoring and not with a text search and replace?
+    choices:
+      - Search and replace does not work in Java files
+      - The refactoring also improves the performance of all callers of the method
+      - Search and replace cannot be undone
+      - It updates the real references and leaves unrelated names alone
+    hint: The IDE knows which names belong together.
+    explanation: Eclipse uses its Java model to find the real references in the workspace. A text search also hits other methods, variables or words with the same name.
+    correctChoice: 3
+  - description: A long method contains a block that counts neighbors. Which refactoring moves this block into its own method?
+    choices:
+      - Inline
+      - Extract Method
+      - Rename
+      - Extract Constant
+    hint: You select the block first.
+    explanation: Extract Method creates a method from the selected code and replaces the selection with a call. Inline does the opposite.
+    correctChoice: 1
+  - description: Why do you let the IDE generate equals() and hashCode() together?
+    choices:
+      - The compiler rejects a class that overrides only one of the two methods
+      - Equal objects need equal hash codes, so both must use the same fields
+      - Generated methods run faster
+      - Only generated methods can be tested
+    hint: Think of a HashMap or a HashSet.
+    explanation: Objects that are equal must return the same hash code, otherwise collections such as HashSet do not work correctly. Generating both from the same fields ensures this.
+    correctChoice: 1
