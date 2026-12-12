@@ -1,0 +1,58 @@
+categoryId: 243754
+name: The Eclipse MCP server
+questions:
+  - description: What is the purpose of the Model Context Protocol (MCP)?
+    choices:
+      - It trains a model with the data of your project, so that it knows your code better
+      - It compresses long prompts
+      - It is a standard way for programs to offer tools and data to AI applications
+      - It replaces Git for AI generated code
+    hint: One integration for many clients.
+    explanation: A system is made available once as an MCP server and can then be used by every client that supports MCP.
+    correctChoice: 2
+  - description: What does the Eclipse MCP server give an agent that the source files alone do not?
+    type: MULTIPLE_CHOICE
+    choices:
+      - The compiler problems found by the IDE
+      - The references to a method from the Java model
+      - A larger context window
+      - Access to the debugger
+    hint: Think of what the running IDE knows.
+    explanation: The server lets the agent ask the running IDE, so it does not have to guess from the text of the files. The context window depends on the model.
+    correctChoices: [0, 1, 3]
+  - description: An agent should find all callers of a method called save(). Why is asking the IDE better than a text search?
+    choices:
+      - A text search cannot read Java files
+      - The IDE finds the calls of exactly this method and not of others with the same name
+      - The IDE sends the complete source code to the model, which then searches for the calls itself
+      - A text search needs a token
+    hint: Many classes can have a save() method.
+    explanation: The Java model knows which type a call belongs to. A text search finds every save( in the project, including comments.
+    correctChoice: 1
+  - description: Why does the server require a token with every request?
+    choices:
+      - To count the requests
+      - To choose the model which answers the request of the agent
+      - To make the connection faster
+      - So that only clients you trust can control the IDE
+    hint: What could a client do with your IDE?
+    explanation: A client can read and write files and run commands with your permissions. Treat the token like a password and create a new one if it leaks.
+    correctChoice: 3
+  - description: Why does the server listen only on the local address 127.0.0.1?
+    choices:
+      - Programs on other computers cannot connect to it directly
+      - Eclipse has no network support
+      - The agent works only without internet
+      - It saves memory
+    hint: Who can reach this address?
+    explanation: '127.0.0.1 is reachable only from the same machine. This protects the IDE together with the token.'
+    correctChoice: 0
+  - description: What do you consider before you add any MCP server to your agent?
+    choices:
+      - If it has as many tools as possible
+      - If you trust its source, because its tools run with your permissions
+      - If it is written in Java
+      - If it has the same vendor as the model
+    hint: An MCP server is a program.
+    explanation: A server is code that acts for you. Add only servers from sources you trust, and switch off those you do not use, because their descriptions also fill the context.
+    correctChoice: 1

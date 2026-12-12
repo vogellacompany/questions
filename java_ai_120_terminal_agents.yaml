@@ -1,0 +1,58 @@
+categoryId: 243740
+name: AI agents in the Eclipse terminal
+questions:
+  - description: Why do you start a command line agent in the root folder of the project?
+    choices:
+      - It finds the instruction files there and uses the folder as its working directory
+      - It can only be installed there
+      - The Eclipse IDE does not allow other folders
+      - It runs faster there, because it does not have to search the whole disk for the source files
+    hint: Which files should it read first?
+    explanation: The agent reads files such as AGENTS.md from the folder it was started in and works on the files below it.
+    correctChoice: 0
+  - description: The agent changed a file, but the IDE still shows the old content. What is the reason?
+    choices:
+      - The agent needs the permission of the IDE
+      - The file is write-protected
+      - The agent writes to the file system and the workspace has not been refreshed yet
+      - The change becomes visible only after the agent has committed it to the Git repository of the project
+    hint: The agent does not use the editor.
+    explanation: Refresh the project by hand, or let Eclipse refresh automatically through its workspace preferences.
+    correctChoice: 2
+  - description: Why do you save all editors before you give the agent a task?
+    choices:
+      - Otherwise the agent cannot start
+      - Saving an old version later could overwrite the work of the agent
+      - The agent reads only files that are open
+      - It clears the local history
+    hint: Think of an editor with unsaved changes.
+    explanation: The agent sees only what is on disk. An editor with unsaved changes still holds the old version, and saving it replaces the changes of the agent.
+    correctChoice: 1
+  - description: What does an agent in the terminal not know without further help?
+    type: MULTIPLE_CHOICE
+    choices:
+      - The markers in the Problems view
+      - The source files of the project
+      - The line at which the debugger has stopped
+      - The result in the JUnit view
+    hint: It works on files.
+    explanation: A terminal agent sees the files and the output of its own commands. You can paste the missing information or connect the agent to the IDE through an MCP server.
+    correctChoices: [0, 2, 3]
+  - description: The agent asks for permission to change a file. What do you do?
+    choices:
+      - Always accept, it knows the project
+      - Always refuse and make the change yourself
+      - Close the terminal
+      - Read the proposed diff and accept it if it fits the task
+    hint: You are responsible for the code.
+    explanation: The question is your chance to stop a wrong change early. Afterwards you can compare the file with its local history or look at the Git diff.
+    correctChoice: 3
+  - description: The agent proposes an instruction file for your project. What do you check before you accept it?
+    choices:
+      - That it is as long as possible
+      - That the build and test commands are right and nothing is described that does not exist
+      - That it contains the complete source code
+      - That it is written in Java
+    hint: The agent will trust this file in every session.
+    explanation: A wrong command or an invented feature in this file misleads the agent again and again. Short and correct is better than complete.
+    correctChoice: 1
