@@ -6,23 +6,24 @@ questions:
       - PartDescriptor
       - Handler
       - Perspective
-      - PartStack
+      - PartSashContainer
     hint: It is not an instance in the UI but a template stored in the application.
     explanation: A PartDescriptor describes a part that is created when the user opens it, for example through the Show View dialog.
     correctChoice: 0
-  - description: How are model fragment files (e4xmi) registered so that the Eclipse IDE reads them at startup?
+  - description: Which registrations make the Eclipse IDE read a model fragment file (e4xmi) at startup?
+    type: MULTIPLE_CHOICE
     choices:
-      - By declaring them as OSGi services with a Component annotation
-      - Via the org.eclipse.e4.workbench.model extension point in plugin.xml
-      - By placing them in the root folder of the workspace
-      - By listing them in the Bundle-Activator header of the manifest
-    hint: The registration is done in plugin.xml, not in the manifest.
-    explanation: The model fragment is contributed through the org.eclipse.e4.workbench.model extension point, which the workbench evaluates when it assembles the application model.
-    correctChoice: 1
+      - The Model-Fragment header in the MANIFEST.MF file
+      - A Component annotation on the part class
+      - An extension for org.eclipse.e4.workbench.model in the plugin.xml file
+      - A copy of the file in the root folder of the workspace
+    hint: A plug-in has two files in which it can announce its contributions.
+    explanation: The fragment is registered via the Model-Fragment header in the manifest or via the org.eclipse.e4.workbench.model extension point. Register each fragment only once, so use one of the two.
+    correctChoices: [0, 2]
   - description: Which feature of the application element do you target in a model fragment to add part descriptors?
     choices:
       - children
-      - addons
+      - menuContributions
       - descriptors
       - handlers
     hint: The feature name matches what you add.
@@ -37,14 +38,14 @@ questions:
     hint: A tag in the descriptor marks its role.
     explanation: Part descriptors with the View tag are offered as views. An optional category groups them in a folder of the dialog.
     correctChoice: 0
-  - description: When do you use a model processor instead of a static model fragment?
+  - description: How does a part stack arrange the parts it contains?
     choices:
-      - When the contribution should be visible in the Show View dialog
-      - When you want to avoid the plugin.xml file
-      - When the model elements have to be created or changed by code at startup
-      - When the contribution should appear in a different plug-in
-    hint: Think about logic that depends on the runtime state.
-    explanation: A model processor is Java code that can read and modify the model, for example with injected MApplication and EModelService, so it fits dynamic or conditional changes.
+      - Side by side, with the content of all parts visible at once
+      - One above the other, separated by a movable sash
+      - Like browser tabs, with the content of one part visible
+      - Each part in its own window of the application
+    hint: Think of the area in which the Java editors are opened.
+    explanation: A part stack shows the headers of all its parts and the content of the selected one. A part sash container displays all its children at the same time.
     correctChoice: 2
   - description: Which statements about the application model of the Eclipse IDE are correct?
     type: MULTIPLE_CHOICE
@@ -58,8 +59,8 @@ questions:
     correctChoices: [2, 3]
   - description: Which URI format references the implementation class of a part in the application model?
     choices:
-      - platform:/plugin/com.vogella.tasks.ui.TodoOverviewPart
-      - class://com.vogella.tasks.ui.TodoOverviewPart
+      - platform:/plugin/com.vogella.tasks.ui/com.vogella.tasks.ui.parts.TodoOverviewPart
+      - bundleclass://com.vogella.tasks.ui.parts.TodoOverviewPart
       - bundleclass://com.vogella.tasks.ui/com.vogella.tasks.ui.parts.TodoOverviewPart
       - java:/com.vogella.tasks.ui.parts.TodoOverviewPart
     hint: The URI names the bundle first and then the class.
@@ -70,7 +71,7 @@ questions:
       - icon:/<bundle symbolic name>/file.png
       - file:/icons/file.png
       - platform:/plugin/<bundle symbolic name>/icons/file.png
-      - bundleclass://<bundle symbolic name>/icons/file.png
+      - bundleclass://<bundle symbolic name>/resources/icons/file.png
     hint: The same bundle name appears in the URI, but a different scheme than for classes.
     explanation: Resources of a plug-in are addressed via platform:/plugin/ followed by the bundle symbolic name and the path inside the bundle.
     correctChoice: 2

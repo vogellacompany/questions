@@ -12,7 +12,7 @@ questions:
     correctChoice: 2
   - description: How do you register to be informed about changes to resources in the workspace?
     choices:
-      - Register an IResourceChangeListener via IWorkspace.addResourceChangeListener()
+      - Add an IResourceChangeListener to the workspace
       - Extend WorkspaceJob and override the run() method
       - Add a JobChangeAdapter to the IWorkspaceRoot
       - Implement IResourceVisitor and pass it to IProject.open()
@@ -23,7 +23,7 @@ questions:
     choices:
       - Only the markers which were created by the current user
       - The complete content of every file in the workspace
-      - The resources that were added, removed or changed, as a tree that mirrors the resource tree
+      - The added, removed and changed resources as a tree
       - The difference between two versions of a file in Git
     hint: Think of it as the before and after of one operation, with unchanged parts left out.
     explanation: The delta tree contains only the affected resources, so the notification size depends on the size of the change and not on the size of the workspace.
@@ -31,9 +31,9 @@ questions:
   - description: Why should you wrap many resource modifications into an ICoreRunnable passed to IWorkspace.run()?
     choices:
       - It makes the code run in the UI thread
-      - It is required, otherwise the files cannot be created
+      - It is required, otherwise the files cannot be created in a project
       - It automatically saves all open editors
-      - Only one resource change broadcast occurs at the end instead of one per modification
+      - Only one resource change event is sent for all changes
     hint: Think about how many listeners are notified when you create thousands of files.
     explanation: Batching the changes reduces the notifications to a single resource change event, which improves performance substantially. The code works without it, but slower.
     correctChoice: 3
@@ -67,10 +67,10 @@ questions:
     correctChoice: 0
   - description: In an e4 handler, how can an element of the current selection be converted to an IResource without a hard dependency on the element type?
     choices:
-      - Create a new IResource via the workspace root
+      - Create a new IResource for it with the help of the workspace root
       - Cast it with (IResource)
       - Call getResource() on it
-      - Use the Adapter service, for example adapter.adapt(element, IResource.class)
+      - Call Adapters.adapt(element, IResource.class)
     hint: The element may only be adaptable to IResource, not an IResource itself.
     explanation: The Adapter service (or Adapters.adapt) uses the adapter framework and returns null if the element cannot be adapted, so no cast can fail.
     correctChoice: 3

@@ -3,7 +3,7 @@ name: IDE - Eclipse Adapter
 questions:
   - description: What is the purpose of the Adapter pattern?
     choices:
-      - It converts the interface of an object into another interface expected by the client
+      - It converts the interface of an object into another one
       - It notifies observers when the state of an object changes
       - It ensures that only one instance of a class exists
       - It adds new functionality to an object without changing its interface
@@ -21,7 +21,7 @@ questions:
     correctChoice: 0
   - description: What does the static method Adapters.adapt(Object, Class) check?
     choices:
-      - Whether the object is already an instance of the type, then IAdaptable, then the adapter manager
+      - The type of the object, then IAdaptable, then the adapter manager
       - Only whether the object implements IAdaptable
       - Only whether the object is already an instance of the requested type
       - Only the adapter manager
@@ -41,17 +41,17 @@ questions:
     choices:
       - The model class has to implement IAdapterFactory itself
       - The model class has to extend PlatformObject
-      - The adapter code lives outside of the model class, which stays free of Eclipse dependencies
+      - The model class stays free of Eclipse dependencies
       - The factory removes the need for the adapter classes
     hint: Where does the Eclipse specific code live in this approach?
     explanation: With a factory, the model class stays a plain class and the adapter is provided from a separate plug-in. Implementing IAdaptable would make the model depend on Eclipse API.
     correctChoice: 2
   - description: What is the role of IWorkbenchAdapter?
     choices:
-      - It lets the workbench label providers and content providers get label, image and children of an object
+      - It provides the label, image and children of an object
       - It adapts SWT widgets to JavaFX controls
       - It loads the e4 application model
-      - It defines the layout of the workbench window
+      - It defines the layout of the workbench window and its perspectives
     hint: WorkbenchLabelProvider and WorkbenchContentProvider rely on it.
     explanation: IWorkbenchAdapter defines the appearance (label, image) and the children of an object, so generic viewers using WorkbenchLabelProvider and WorkbenchContentProvider can show the object.
     correctChoice: 0

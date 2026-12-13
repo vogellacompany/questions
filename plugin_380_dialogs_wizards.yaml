@@ -4,30 +4,30 @@ questions:
   - description: Which extension point do you use to add a wizard to the New dialog of the Eclipse IDE?
     choices:
       - org.eclipse.core.runtime.products
+      - org.eclipse.ui.newWizards
       - org.eclipse.ui.views
       - org.eclipse.ui.menus
-      - org.eclipse.ui.newWizards
     hint: The name of the dialog is part of the extension point id.
     explanation: Wizards for File > New are contributed with the org.eclipse.ui.newWizards extension point, optionally grouped by a category element.
-    correctChoice: 3
+    correctChoice: 1
   - description: Which interface does a wizard implement to be used in the New dialog and to receive the current selection of the workbench?
     choices:
+      - INewWizard
       - IWorkbenchPart
       - IWizardPage
       - IDialogSettings
-      - INewWizard
     hint: The name matches the extension point.
     explanation: INewWizard extends IWorkbenchWizard and provides init(IWorkbench, IStructuredSelection), which passes the selection to the wizard.
-    correctChoice: 3
+    correctChoice: 0
   - description: Which method of a JFace Wizard class do you implement to react to the Finish button?
     choices:
       - createControl
       - okPressed
-      - addPages
       - performFinish
+      - addPages
     hint: The method returns a boolean to signal success.
     explanation: performFinish is called when the user presses Finish and returns true if the wizard can close.
-    correctChoice: 3
+    correctChoice: 2
   - description: Where do you add the pages to a JFace wizard?
     choices:
       - In the plugin.xml file
@@ -40,12 +40,12 @@ questions:
   - description: Which JFace class is intended for a dialog that shows a title, a message and an image above the area with your own controls?
     choices:
       - WizardDialog
+      - TitleAreaDialog
       - ProgressMonitorDialog
       - MessageDialog
-      - TitleAreaDialog
     hint: The name reflects the extra region at the top.
     explanation: TitleAreaDialog offers a title area with a title, message and image. You fill the remaining area by overriding createDialogArea.
-    correctChoice: 3
+    correctChoice: 1
   - description: Which of the following are native SWT dialogs?
     type: MULTIPLE_CHOICE
     choices:
@@ -61,7 +61,16 @@ questions:
       - The wizard creates a project and is offered in the New Project dialog
       - The wizard runs in a separate OSGi project
       - The wizard has no pages
-      - The wizard can only be started from the Project Explorer
+      - The wizard can only be started from the context menu of the Project Explorer
     hint: The flag describes the result of the wizard.
     explanation: The project attribute marks wizards that create a project, so the IDE lists them among the project wizards.
     correctChoice: 0
+  - description: A handler created a task. Which JFace class informs the user about it without blocking the application?
+    choices:
+      - MessageDialog
+      - NotificationPopup
+      - ProgressMonitorDialog
+      - TitleAreaDialog
+    hint: It appears in a corner and fades out after a delay.
+    explanation: NotificationPopup from the org.eclipse.jface.notifications plug-in shows a small popup which closes by itself. The user can continue to work in the meantime.
+    correctChoice: 1
