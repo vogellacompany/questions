@@ -31,11 +31,11 @@ questions:
   - description: How do you get an OSGi console in the runtime Eclipse started from your IDE?
     choices:
       - Open the Error Log view
-      - Add the console argument and the console bundles to the launch
+      - Add the -console argument to the launch configuration
       - Press F12 in the runtime Eclipse
       - Install the console bundle into the workspace and restart the IDE
-    hint: A launch argument is needed, plus the bundles that implement the console.
-    explanation: The console argument activates the Equinox console, which requires the org.eclipse.equinox.console bundle and its dependencies in the runtime.
+    hint: The console is switched on when the application starts.
+    explanation: The -console argument activates the Equinox console. The runtime must also contain the org.eclipse.equinox.console and org.apache.felix.gogo bundles, which the org.eclipse.platform feature already includes.
     correctChoice: 1
   - description: What happens when you annotate a class with Component and an implemented interface, but without immediate set to true?
     choices:
