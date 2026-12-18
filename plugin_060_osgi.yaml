@@ -31,17 +31,17 @@ questions:
   - description: How do you get an OSGi console in the runtime Eclipse started from your IDE?
     choices:
       - Open the Error Log view
-      - Add the console launch argument to the run configuration, with the Equinox console bundles available
+      - Add the -console argument to the launch configuration
       - Press F12 in the runtime Eclipse
-      - Install the console bundle into the workspace and restart
-    hint: A launch argument is needed, plus the bundles that implement the console.
-    explanation: The console argument activates the Equinox console, which requires the org.eclipse.equinox.console bundle and its dependencies in the runtime.
+      - Install the console bundle into the workspace and restart the IDE
+    hint: The console is switched on when the application starts.
+    explanation: The -console argument activates the Equinox console. The runtime must also contain the org.eclipse.equinox.console and org.apache.felix.gogo bundles, which the org.eclipse.platform feature already includes.
     correctChoice: 1
   - description: What happens when you annotate a class with Component and an implemented interface, but without immediate set to true?
     choices:
       - The component is never activated unless started manually in the console
       - The component is activated at framework start for all bundles
-      - The service is registered and the component instance is created when the service is first requested
+      - The instance is created when the service is first requested
       - The component is compiled into a separate bundle
     hint: This is called a delayed component.
     explanation: A component that provides a service is delayed by default. The service is registered, but class loading and instantiation happen when a consumer requests it.
@@ -50,10 +50,10 @@ questions:
     type: MULTIPLE_CHOICE
     choices:
       - Services can appear and disappear dynamically, so consumers must handle that
-      - A service is automatically available even if its bundle is not active
+      - A service stays available after its bundle was stopped
       - Service implementations are published in the service registry under their service interface
       - A service interface can have only one implementation in the whole runtime
-    hint: Two statements are about the dynamic nature of services.
+    hint: Think about what happens when a bundle is started or stopped.
     explanation: The service registry maps interfaces to implementations. Multiple implementations are allowed and bundles can start and stop, so services come and go.
     correctChoices: [0, 2]
   - description: Why is it good practice to define a service interface in a different plug-in than its implementation?
@@ -61,7 +61,7 @@ questions:
       - Because OSGi requires one class per bundle
       - Because an interface is not allowed in the same bundle as a Component
       - Because it makes the build faster
-      - Because you can then replace the implementation by another plug-in without changing the consumers
+      - Because the implementation can then be replaced separately
     hint: Consumers should only depend on the contract.
     explanation: Consumers depend only on the interface plug-in, so another bundle can provide a different implementation.
     correctChoice: 3
@@ -70,7 +70,7 @@ questions:
       - Fragments are the only bundle type that can be exported
       - JUnit only works inside fragments
       - Fragments run faster than normal bundles
-      - A fragment shares the class loader with its host and can therefore access non-exported classes
+      - A fragment can access the internal classes of its host
     hint: A plug-in may not export the implementation classes you want to test.
     explanation: A fragment is attached to its host and uses the same class loader, so tests can use package-private and non-exported classes without changing the host's API.
     correctChoice: 3

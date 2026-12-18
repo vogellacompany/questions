@@ -14,7 +14,7 @@ questions:
     choices:
       - The Java model contains more details than the AST
       - The AST cannot represent methods
-      - The Java model is lightweight, fault tolerant and fast to create
+      - The Java model is lightweight and fast to create
       - The AST can only be created for binary classes
     hint: Think about how often the view has to refresh while you type.
     explanation: The Java model contains less information than the AST, but it is fast to create and tolerates broken code. The AST is more detailed and more expensive to build.
@@ -33,7 +33,7 @@ questions:
       - Call IType.setSource() on the Outline view
       - Edit the class file and let the JVM reload it
       - Instantiate a MethodDeclaration with new and add it to the IJavaProject
-      - Parse the source with an ASTParser, change the nodes, for example with an ASTRewrite, and apply the resulting edits to the document
+      - Parse with ASTParser, record changes in an ASTRewrite, apply the edits
     hint: The parser creates the tree, a rewrite records the changes.
     explanation: The ASTParser creates the AST from source. An ASTRewrite records changes without modifying the tree directly and returns a TextEdit which you apply to an IDocument.
     correctChoice: 3
@@ -58,19 +58,19 @@ questions:
     correctChoices: [0, 1]
   - description: What does the hasAssists method of IQuickAssistProcessor decide?
     choices:
-      - Whether the quick assist is appropriate in the given context and should be offered
-      - Whether the file is saved before the assist is applied
+      - Whether the quick assist fits the context and is offered
+      - Whether the file is saved before the quick assist is applied
       - Whether the plug-in is activated
       - Whether the proposal can be undone
     hint: The method name asks a yes/no question about the current invocation context.
     explanation: hasAssists(IInvocationContext) tells JDT if the processor has something to offer. Only then getAssists is called to compute the IJavaCompletionProposal objects.
     correctChoice: 0
-  - description: How do you contribute additional Java templates for content assist from your plug-in?
+  - description: Your clean up action finds nothing to change in a file. What does its createFix method return?
     choices:
-      - Extend the org.eclipse.jdt.core.compilationParticipant extension point
-      - Extend the org.eclipse.ui.editors.templates extension point and include a template XML file
-      - Add the templates to the MANIFEST.MF as header
-      - Subclass ICompilationUnit and register it as OSGi service
-    hint: Templates are not only used for Java, so the extension point is not JDT specific.
-    explanation: Templates are contributed with the org.eclipse.ui.editors.templates extension point. The context, for example java-statements or java-members, defines where they are proposed.
-    correctChoice: 1
+      - An empty CompilationUnitChange
+      - A RefactoringStatus with a fatal error
+      - "null"
+      - The unchanged AST of the file
+    hint: There is no fix in this case.
+    explanation: createFix returns an ICleanUpFix only if there is something to change and null otherwise. Errors are reported via the RefactoringStatus of the condition checks.
+    correctChoice: 2

@@ -4,9 +4,9 @@ questions:
   - description: Which SWT resources must you dispose yourself because they are not disposed with their parent?
     choices:
       - Image and Font objects that you created
-      - Composite
-      - Button
-      - Label
+      - Composite objects that contain other widgets
+      - Button objects with a selection listener
+      - Label objects that show an image
     hint: Widgets follow the parent hierarchy, but operating system resources do not.
     explanation: Widgets are disposed with their parent. Resources such as Image and Font allocate native handles and must be disposed by the creator, or managed with a LocalResourceManager. Color objects no longer need disposal since Eclipse 4.16.
     correctChoice: 0
@@ -15,7 +15,7 @@ questions:
       - Catch the exception and ignore it
       - Call setVisible(true) before the update
       - Run the UI update through Display.asyncExec or syncExec
-      - Wrap the update in synchronized
+      - Wrap the update in a synchronized block of the background job
     hint: SWT widgets may only be accessed from one specific thread.
     explanation: Widgets can only be accessed from the UI thread. Display.asyncExec and syncExec schedule a Runnable on that thread.
     correctChoice: 2
@@ -24,7 +24,7 @@ questions:
       - org.eclipse.jface.widgets factories
       - org.eclipse.swt.custom.StyledText
       - org.eclipse.swt.layout.GridData
-      - org.eclipse.jface.viewers.Viewer
+      - org.eclipse.jface.viewers.ColumnLabelProvider
     hint: The package name contains the word widgets.
     explanation: The factories in org.eclipse.jface.widgets, such as TextFactory and ButtonFactory, reduce boilerplate when creating widgets.
     correctChoice: 0
@@ -33,7 +33,7 @@ questions:
       - It paints the cell background
       - It defines the text and image of each cell
       - It sorts the rows when the user clicks on a header
-      - It converts the input into the elements that the viewer displays
+      - It provides the elements that the viewer displays
     hint: The viewer separates how data is obtained from how it is shown.
     explanation: The content provider adapts the input of the viewer to the elements that are displayed, while the label provider defines how an element is shown. ArrayContentProvider is a common choice for collections.
     correctChoice: 3
@@ -42,7 +42,7 @@ questions:
       - viewer.getStructuredSelection().getFirstElement()
       - combo.getText() and parse the result
       - viewer.getInput()
-      - viewer.getControl().getSelection()
+      - viewer.getControl().getData() and a cast to the model class
     hint: A viewer works with model objects, not with strings of the widget.
     explanation: The selection of a viewer contains the model elements. The first element of the structured selection is the selected object.
     correctChoice: 0
@@ -56,21 +56,21 @@ questions:
     hint: SWT restricts which classes may be subclassed.
     explanation: Composite and Canvas are meant to be extended. Native widgets such as Button reject subclassing, and a Shell is a window and cannot be embedded into a Composite.
     correctChoices: [1, 3]
-  - description: Which tool lets you design SWT user interfaces visually and keeps the generated code in sync?
+  - description: A text field in a GridLayout should take all remaining horizontal space and fill it. What do you set on its GridData?
     choices:
-      - Plug-in Spy
-      - Tycho
-      - Model Spy
-      - WindowBuilder
-    hint: The name refers to building windows.
-    explanation: WindowBuilder provides a visual designer for SWT and JFace with two-way synchronization between the design and the source code.
-    correctChoice: 3
-  - description: What does the Nebula project provide?
+      - horizontalSpan and SWT.CENTER
+      - widthHint and SWT.LEFT as horizontal alignment
+      - grabExcessHorizontalSpace and SWT.FILL
+      - verticalSpan and grabExcessVerticalSpace
+    hint: One setting enlarges the cell, the other one lets the widget use the cell.
+    explanation: With grabExcessHorizontalSpace the cell takes the remaining space, and SWT.FILL as horizontal alignment stretches the widget in the cell. The two settings are often used together.
+    correctChoice: 2
+  - description: You added a widget to a visible Composite at runtime, but it does not show up. What do you call?
     choices:
-      - A remote debugger for SWT applications
-      - Additional SWT widgets, such as a grid or a calendar, beyond the SWT core
-      - A new version of the Java compiler
-      - A replacement for the OSGi runtime
-    hint: It extends the standard widget set.
-    explanation: Nebula is an Eclipse project with extra widgets. You add the required bundles to your target platform and plug-in dependencies to use them.
-    correctChoice: 1
+      - requestLayout()
+      - setFocus() on the new widget
+      - pack() on the Display
+      - dispose() on the Composite
+    hint: The position and the size of the new widget have to be calculated.
+    explanation: requestLayout() schedules a new layout of the affected composites. It is faster than the synchronous layout() method.
+    correctChoice: 0

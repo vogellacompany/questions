@@ -6,7 +6,7 @@ questions:
       - Create a new perspective for the file type
       - Extend the Java editor
       - Define a content type and bind it to the generic editor
-      - Write an editor from scratch based on EditorPart
+      - Write an editor from scratch which extends the EditorPart class
     hint: Eclipse provides a ready-made editor for text-based files that you can extend step by step.
     explanation: Extending the generic editor is the preferred choice for new file types. You define a content type and bind it to the generic editor using the org.eclipse.ui.editors extension point with an editorContentTypeBinding.
     correctChoice: 2
@@ -14,8 +14,8 @@ questions:
     choices:
       - Add a theme element category for the content type
       - Implement an IMarkerResolution
-      - Register an IPresentationReconciler via the org.eclipse.ui.genericeditor.presentationReconcilers extension point for your content type
-      - Add a CSS rule for the file extension
+      - Register an IPresentationReconciler for the content type
+      - Add a CSS rule for the file extension to the theme of the runtime IDE
     hint: The component repairs the visual presentation whenever the document changes.
     explanation: A presentation reconciler uses rules (IRule) to decide how the text is styled, and the extension point binds it to a content type.
     correctChoice: 2
@@ -23,17 +23,17 @@ questions:
     choices:
       - Both interfaces are identical, one is only kept for backwards compatibility
       - IDocument draws the text while ITextViewer stores it
-      - IDocument stores the text and offers line, position and partition support, while ITextViewer presents it using a StyledText widget
+      - IDocument stores the text, ITextViewer presents it
       - ITextViewer is only used for read-only files
     hint: One is the model and one is the controller of the view.
     explanation: The IDocument models the text with support for lines, positions, partitions and listeners. The ITextViewer is the controller which uses a StyledText widget for display and editing.
     correctChoice: 2
-  - description: Your tasks editor must show warnings in the Problems view for missing keys in the file. Which approach does the exercise use for reacting to changes of the document?
+  - description: Your tasks editor should report missing keys of a file in the Problems view. Which approach does the exercise use for reacting to changes of the document?
     choices:
       - A JFace WizardPage
-      - A resource change listener in the Activator
+      - A resource change listener in the Activator of the editor plug-in
       - A PaintListener on the StyledText widget
-      - An IDocumentSetupParticipant registered via org.eclipse.core.filebuffers.documentSetup that adds a document listener and creates markers in a Job
+      - An IDocumentSetupParticipant with a document listener
     hint: It is called when a document is set up for a content type.
     explanation: The document setup participant is called for documents of its content type and can register a listener. The markers are created in a delayed Job so that the UI thread is not blocked and rapid changes can cancel pending work.
     correctChoice: 3
@@ -50,16 +50,16 @@ questions:
   - description: You want Ctrl+click navigation for the text vogella in all text editors, including the Java editor. How do you register the hyperlink detector?
     choices:
       - Via the org.eclipse.core.contenttype.contentTypes extension point
-      - Via a key binding for the command org.eclipse.ui.edit.text.openHyperlink only
+      - Via a key binding for the org.eclipse.ui.edit.text.openHyperlink command
       - Via the org.eclipse.ui.editors extension point
-      - Via the org.eclipse.ui.workbench.texteditor.hyperlinkDetectors extension point with the target ID org.eclipse.ui.DefaultTextEditor
+      - Via the hyperlinkDetectors extension point for text editors
     hint: The target ID covers editors based on the default text editor configuration.
     explanation: The hyperlinkDetectors extension point connects an IHyperlinkDetector to a target ID. The DefaultTextEditor target covers all text editors based on this configuration, including the Java editor.
     correctChoice: 3
   - description: Which API do you use to show additional, non-persistent information inline in a text editor, for example a line header with the number of references?
     choices:
       - IHyperlink
-      - Code mining via ICodeMiningProvider
+      - ICodeMiningProvider
       - Line number ruler
       - Spell checking engine
     hint: The information is shown inline but not saved in the file.
@@ -70,7 +70,7 @@ questions:
       - Nothing, folders are included automatically
       - Copy the files to the workspace manually
       - Add the folders to bin.includes in build.properties
-      - Register the folders in the Bundle-ClassPath only
+      - Register the folders in the Bundle-ClassPath header only
     hint: Only what is listed for the build ends up in the plug-in jar.
     explanation: The build.properties file controls what is packaged, so folders with resources such as grammars must be listed in bin.includes. Otherwise they are missing at runtime when the plug-in is exported.
     correctChoice: 2

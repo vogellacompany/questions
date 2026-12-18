@@ -5,34 +5,34 @@ questions:
     choices:
       - Only on static fields
       - On constructors, methods and fields
-      - Only on interfaces
+      - Only on methods of framework classes
       - Only on constructors
     hint: The framework supports three injection points.
     explanation: Eclipse DI injects into constructors, methods and fields of objects it creates.
     correctChoice: 1
   - description: What is the purpose of a method annotated with PostConstruct in a part class?
     choices:
-      - The framework calls it after the object was created and its dependencies were injected, which makes it the place to build the UI
+      - It builds the UI after the dependencies were injected
       - It is called when the part is disposed to release resources
       - It is called before the constructor to prepare the context
       - It is called every time the part loses focus
     hint: Injected values such as the parent Composite are available there.
     explanation: PostConstruct is called after the instance is created and injection is done, so the part can create its widgets there.
     correctChoice: 0
-  - description: What does the Optional annotation on an injection target do?
+  - description: What does the Optional annotation on a method parameter do?
     choices:
-      - It lets the framework inject null if no value is available instead of failing
+      - It injects null if no value is available
       - It delays the injection until the first access
       - It caches the injected value forever
       - It makes injection happen only on the UI thread
     hint: Consider a value such as the selection, which may not exist yet.
-    explanation: Without Optional a missing value is an error. With Optional the framework injects null or skips the method call.
+    explanation: Without Optional a missing value is an error. With Optional an object parameter gets null, an annotated method is not called and an annotated field is not set.
     correctChoice: 0
   - description: How do you access the current selection of the Eclipse IDE in a part via dependency injection?
     choices:
       - Implement the interface ISelectionProvider in the part
-      - Inject Object together with Named and IServiceConstants.ACTIVE_SELECTION
-      - Call SelectionManager.getInstance() in the constructor
+      - Inject it with Named and IServiceConstants.ACTIVE_SELECTION
+      - Call SelectionManager.getInstance() in the constructor of the part class
       - Inject Object and add the annotation Selection
     hint: The selection is a value in the context stored under a key.
     explanation: The selection is stored in the context under the key IServiceConstants.ACTIVE_SELECTION, which you request with Named. A method with this parameter is called again when the selection changes.
@@ -50,9 +50,9 @@ questions:
   - description: You create an object with the new keyword in your plug-in code. How do you get dependency injection applied to a new instance of a class?
     choices:
       - Annotate the class with Singleton
-      - Use ContextInjectionFactory.make(Class, IEclipseContext) to create the instance
+      - Create it with ContextInjectionFactory.make
       - Call System.getProperty with the class name
-      - Register the class in the MANIFEST.MF file
+      - Register the class in the MANIFEST.MF file of the plug-in
     hint: The creation has to go through the framework.
     explanation: Only objects created by the framework are injected. ContextInjectionFactory creates an instance and injects it from the given context.
     correctChoice: 1
@@ -60,7 +60,7 @@ questions:
     choices:
       - Via new IEclipseContext()
       - Via the Display.getCurrent() method
-      - Via the static field IEclipseContext.INSTANCE
+      - Via the static field IEclipseContext.INSTANCE of the running application
       - Via PlatformUI.getWorkbench().getService(IEclipseContext.class)
     hint: The workbench is the entry point for services in 3.x API.
     explanation: The IWorkbench provides the application level context as a service, from which you can read values such as the active editor.
